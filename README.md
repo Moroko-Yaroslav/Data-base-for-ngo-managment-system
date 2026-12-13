@@ -22,14 +22,6 @@
 6. Початковий адміністратор:
    - логін: `admin`
    - пароль: `Admin123!`
-   Змініть пароль після першого входу. Початкові дані завантажуються лише при порожній таблиці Members.
-
-## Запуск без Docker
-
-Потрібен PostgreSQL. Створіть БД `ngo_db`, встановіть залежності `pip install -r requirements.txt`, задайте `DATABASE_URL` у `.env`, потім:
-```bash
-uvicorn app.main:app --reload
-```
 
 ## Структура
 
@@ -54,7 +46,3 @@ uvicorn app.main:app --reload
 - Транзакції SQLAlchemy; зовнішні ключі та каскадні правила.
 - Індекси для пошуку та зв'язків; тригер перевірки дат проєкту.
 - Swagger UI для демонстрації API.
-
-## Важливо щодо моделі з курсової
-
-Збережено 8 сутностей і назви таблиць із розділів 2–3: `projects`, `members`, `project_members`, `permissions`, `member_permissions`, `veterans`, `project_veterans`, `assistance`. Для цілісності додано технічні первинні ключі до таблиць-зв'язків, унікальні складені обмеження та зовнішній ключ `assistance(project_id, veteran_id)` на `project_veterans`. `provider_id` посилається на `members.member_id`, оскільки в курсовій це ідентифікатор спеціаліста/особи, яка надала допомогу.
