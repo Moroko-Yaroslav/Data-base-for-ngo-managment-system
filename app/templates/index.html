@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Панель керування — БЛОКПОСТ{% endblock %}
+
+{% block content %}
+
+<section class="hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="eyebrow">ІНФОРМАЦІЙНА СИСТЕМА</span>
+            <h1 class="display-5 fw-bold mt-2">
+                Облік допомоги та підтримка ветеранів
+            </h1>
+            <p class="lead mb-0">
+                Єдиний простір для керування проєктами, командою, ветеранами та наданою допомогою.
+            </p>
+        </div>
+
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <a href="/projects" class="btn btn-primary btn-lg">
+                Перейти до проєктів
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    {% for label, key in [
+        ('Проєкти', 'projects'),
+        ('Працівники', 'members'),
+        ('Ветерани', 'veterans'),
+        ('Записи допомоги', 'assistance')
+    ] %}
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="text-secondary">{{ label }}</div>
+                <div class="stat-number">{{ stats[key] }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel">
+            <h2 class="h5 mb-3">Останні проєкти</h2>
+
+            {% if projects %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Назва</th>
+                                <th>Період</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for p in projects %}
+                                <tr>
+                                    <td class="fw-semibold">{{ p.project_name }}</td>
+                                    <td>
+                                        {{ p.start_date or '—' }} – {{ p.end_date or '—' }}
+                                    </td>
+                                    <td>
+                                        <span class="badge text-bg-light">
+                                            {{ p.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-secondary">
+                    Проєктів поки немає. Додайте перший у розділі «Проєкти».
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="panel">
+            <h2 class="h5">Швидкий доступ</h2>
+
+            <div class="d-grid gap-2">
+                {% if user %}
+                    <a class="quick-link" href="/projects">
+                        Керування проєктами →
+                    </a>
+
+                    <a class="quick-link" href="/veterans">
+                        Реєстр ветеранів →
+                    </a>
+
+                    <a class="quick-link" href="/assistance">
+                        Облік наданої допомоги →
+                    </a>
+
+                    {% if user and user.role == 'admin' %}
+                        <a class="quick-link" href="/docs">
+                            Документація REST API →
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

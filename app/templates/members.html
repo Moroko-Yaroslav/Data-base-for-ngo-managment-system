@@ -1,0 +1,149 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Працівники{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-3">Працівники та облікові записи</h1>
+
+<div class="panel mb-4">
+    <h2 class="h5">Створити обліковий запис</h2>
+
+    <form method="post" action="/members" class="row g-3">
+
+        <div class="col-md-3">
+            <input
+                name="last_name"
+                class="form-control"
+                placeholder="Прізвище"
+                required
+            >
+        </div>
+
+        <div class="col-md-3">
+            <input
+                name="first_name"
+                class="form-control"
+                placeholder="Ім’я"
+                required
+            >
+        </div>
+
+        <div class="col-md-2">
+            <input
+                name="position"
+                class="form-control"
+                placeholder="Посада"
+            >
+        </div>
+
+        <div class="col-md-2">
+            <input
+                name="login"
+                class="form-control"
+                placeholder="Логін"
+                minlength="3"
+                required
+            >
+        </div>
+
+        <div class="col-md-2">
+            <input
+                name="password"
+                type="password"
+                class="form-control"
+                placeholder="Пароль (8+)"
+                minlength="8"
+                required
+            >
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Роль працівника</label>
+
+            <select name="role" class="form-select" required>
+                <option value="viewer">Переглядач</option>
+                <option value="editor">Редактор</option>
+                <option value="admin">Адміністратор</option>
+            </select>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">
+                Створити обліковий запис
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ПІБ</th>
+                    <th>Логін</th>
+                    <th>Посада</th>
+                    <th>Роль</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in members %}
+                <tr>
+                    <td>{{ m.member_id }}</td>
+
+                    <td>
+                        {{ m.last_name }} {{ m.first_name }}
+                    </td>
+
+                    <td>{{ m.login }}</td>
+
+                    <td>{{ m.position or '—' }}</td>
+
+                    <td>
+                        {% if m.role == 'admin' %}
+                            Адміністратор
+                        {% elif m.role == 'editor' %}
+                            Редактор
+                        {% else %}
+                            Переглядач
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form
+                            method="post"
+                            action="/members/{{ m.member_id }}/delete"
+                            onsubmit="return confirm('Ви впевнені, що хочете видалити цього працівника?')"
+                        >
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                                {% if user and user.member_id == m.member_id %}disabled{% endif %}
+                            >
+                                Видалити
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-secondary py-4">
+                        Працівників поки немає
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

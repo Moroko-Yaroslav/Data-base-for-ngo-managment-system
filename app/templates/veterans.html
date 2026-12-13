@@ -1,0 +1,135 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Ветерани{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-3">Реєстр ветеранів</h1>
+
+{% if user and user.role in ['admin', 'editor'] %}
+<div class="panel mb-4">
+    <h2 class="h5">Додати ветерана</h2>
+
+    <form method="post" class="row g-3">
+        <div class="col-md-4">
+            <input
+                class="form-control"
+                name="last_name"
+                placeholder="Прізвище"
+                required
+            >
+        </div>
+
+        <div class="col-md-4">
+            <input
+                class="form-control"
+                name="first_name"
+                placeholder="Ім’я"
+                required
+            >
+        </div>
+
+        <div class="col-md-4">
+            <input
+                class="form-control"
+                name="middle_name"
+                placeholder="По батькові"
+            >
+        </div>
+
+        <div class="col-md-4">
+            <input
+                class="form-control"
+                name="phone"
+                placeholder="Телефон"
+            >
+        </div>
+
+        <div class="col-md-5">
+            <input
+                class="form-control"
+                name="contact_info"
+                placeholder="Контактна інформація"
+            >
+        </div>
+
+        <div class="col-md-3">
+            <select class="form-select" name="veteran_status">
+                <option value="registered">Зареєстрований</option>
+                <option value="rehabilitation">Реабілітація</option>
+                <option value="completed">Допомогу завершено</option>
+            </select>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-primary">
+                Додати ветерана
+            </button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>ПІБ</th>
+                    <th>Контакти</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for v in veterans %}
+                <tr>
+                    <td>{{ v.veteran_id }}</td>
+
+                    <td class="fw-semibold">
+                        {{ v.last_name }}
+                        {{ v.first_name }}
+                        {{ v.middle_name or '' }}
+                    </td>
+
+                    <td>
+                        {% if user and user.role in ['admin', 'editor'] %}
+                            {{ v.phone or v.contact_info or '—' }}
+                        {% else %}
+                            <span class="text-secondary">Приховано</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ v.veteran_status }}</td>
+
+                    <td>
+                        {% if user and user.role == 'admin' %}
+                        <form
+                            method="post"
+                            action="/veterans/{{ v.veteran_id }}/delete"
+                            onsubmit="return confirm('Видалити запис?')"
+                        >
+                            <button class="btn btn-sm btn-outline-danger">
+                                Видалити
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-secondary py-4">
+                        Немає записів
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

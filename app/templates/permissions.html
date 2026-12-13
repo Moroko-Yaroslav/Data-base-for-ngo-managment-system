@@ -1,0 +1,72 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Права доступу{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-3">Довідник прав доступу</h1>
+
+<div class="panel mb-4">
+    <form method="post" class="row g-2">
+
+        <div class="col-md-4">
+            <input
+                name="permission_name"
+                class="form-control"
+                placeholder="Назва права"
+                required
+            >
+        </div>
+
+        <div class="col-md-6">
+            <input
+                name="description"
+                class="form-control"
+                placeholder="Опис"
+            >
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                Додати
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Право</th>
+                    <th>Опис</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in permissions %}
+                <tr>
+                    <td>{{ p.permission_id }}</td>
+                    <td>{{ p.permission_name }}</td>
+                    <td>{{ p.description or '—' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="text-center text-secondary py-4">
+                        Немає доданих прав доступу
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+```

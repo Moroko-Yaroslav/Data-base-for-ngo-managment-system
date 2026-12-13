@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+
+<div class="login-wrap">
+    <div class="panel">
+
+        <h1 class="h3 mb-2">Вхід до системи</h1>
+
+        <p class="text-secondary">
+            Увійдіть під обліковим записом працівника організації.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+
+            <label class="form-label">Логін</label>
+            <input
+                class="form-control mb-3"
+                name="login"
+                required
+            >
+
+            <label class="form-label">Пароль</label>
+            <input
+                class="form-control mb-4"
+                name="password"
+                type="password"
+                required
+            >
+
+            <button class="btn btn-primary w-100">
+                Увійти
+            </button>
+
+        </form>
+
+        <p class="small text-secondary mt-3 mb-0">
+            Початковий адміністратор: admin / Admin123!
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

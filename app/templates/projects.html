@@ -1,0 +1,124 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Проєкти{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <div class="eyebrow">РОБОЧИЙ ПРОСТІР</div>
+        <h1 class="h2">Проєкти організації</h1>
+    </div>
+</div>
+
+{% if user and user.role == 'admin' %}
+<div class="panel mb-4">
+    <h2 class="h5">Додати проєкт</h2>
+
+    <form method="post" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Назва</label>
+            <input name="project_name" class="form-control" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Статус</label>
+            <select name="status" class="form-select">
+                <option value="planned">Заплановано</option>
+                <option value="active">Активний</option>
+                <option value="completed">Завершений</option>
+                <option value="paused">Призупинений</option>
+            </select>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Опис</label>
+            <textarea name="description" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Дата початку</label>
+            <input type="date" name="start_date" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Дата завершення</label>
+            <input type="date" name="end_date" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Бюджет, грн</label>
+            <input type="number" min="0" step="0.01" name="budget" class="form-control">
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-primary">Зберегти проєкт</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Назва проєкту</th>
+                    <th>Опис</th>
+                    <th>Початок</th>
+                    <th>Завершення</th>
+                    <th>Статус</th>
+                    {% if user and user.role == 'admin' %}
+                    <th></th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in projects %}
+                <tr>
+                    <td>{{ p.project_id }}</td>
+
+                    <td class="fw-semibold">
+                        <a href="/projects/{{ p.project_id }}">
+                            {{ p.project_name }}
+                        </a>
+                    </td>
+
+                    <td>{{ p.description or '—' }}</td>
+                    <td>{{ p.start_date or '—' }}</td>
+                    <td>{{ p.end_date or '—' }}</td>
+
+                    <td>
+                        <span class="badge text-bg-light">
+                            {{ p.status }}
+                        </span>
+                    </td>
+
+                    {% if user and user.role == 'admin' %}
+                    <td>
+                        <form method="post"
+                              action="/projects/{{ p.project_id }}/delete"
+                              onsubmit="return confirm('Видалити проєкт і пов’язані записи?')">
+                            <button class="btn btn-sm btn-outline-danger">
+                                Видалити
+                            </button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-secondary py-4">
+                        Немає записів
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

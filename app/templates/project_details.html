@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ project.project_name }}{% endblock %}
+
+{% block content %}
+
+<a href="/projects" class="btn btn-outline-secondary btn-sm mb-3">
+    ← Назад до проєктів
+</a>
+
+<h1 class="h2 mb-2">{{ project.project_name }}</h1>
+
+<p class="text-secondary mb-4">
+    {{ project.description or 'Опис відсутній' }}
+</p>
+
+<div class="panel">
+    <h2 class="h5 mb-3">Надана допомога в межах проєкту</h2>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Ветеран ID</th>
+                    <th>Тип допомоги</th>
+                    <th>Опис</th>
+                    <th>Дата</th>
+                    <th>Сума, грн</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in records %}
+                <tr>
+                    <td>{{ a.assistance_id }}</td>
+                    <td>{{ a.veteran_id }}</td>
+                    <td>{{ a.assistance_type }}</td>
+                    <td>{{ a.description or '—' }}</td>
+                    <td>{{ a.assistance_datetime }}</td>
+                    <td>{{ a.amount or '—' }}</td>
+                    <td>{{ a.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-secondary py-4">
+                        У цьому проєкті ще немає записів про надану допомогу.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

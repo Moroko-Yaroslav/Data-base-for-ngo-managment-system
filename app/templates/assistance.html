@@ -1,0 +1,172 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Допомога{% endblock %}
+
+{% block content %}
+
+<h1 class="h2 mb-3">
+    Облік наданої допомоги
+</h1>
+
+{% if user and user.role in ['admin', 'editor'] %}
+
+    <div class="panel mb-4">
+
+        <h2 class="h5">
+            Зареєструвати допомогу
+        </h2>
+
+        {% if projects and veterans %}
+
+            <form method="post" class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Проєкт
+                    </label>
+
+                    <select name="project_id" class="form-select" required>
+                        {% for p in projects %}
+                            <option value="{{ p.project_id }}">
+                                {{ p.project_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Ветеран
+                    </label>
+
+                    <select name="veteran_id" class="form-select" required>
+                        {% for v in veterans %}
+                            <option value="{{ v.veteran_id }}">
+                                {{ v.last_name }} {{ v.first_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Тип допомоги
+                    </label>
+
+                    <input
+                        name="assistance_type"
+                        class="form-control"
+                        placeholder="Реабілітація, консультація..."
+                        required
+                    >
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Опис
+                    </label>
+
+                    <input
+                        name="description"
+                        class="form-control"
+                    >
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Сума, грн
+                    </label>
+
+                    <input
+                        name="amount"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        class="form-control"
+                    >
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">
+                        Статус
+                    </label>
+
+                    <select name="status" class="form-select">
+                        <option value="provided">Надано</option>
+                        <option value="planned">Заплановано</option>
+                        <option value="cancelled">Скасовано</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary">
+                        Зберегти запис
+                    </button>
+                </div>
+
+            </form>
+
+        {% else %}
+
+            <p class="text-secondary mb-0">
+                Спочатку створіть хоча б один проєкт і одного ветерана.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+<div class="panel">
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Дата</th>
+                    <th>Проєкт</th>
+                    <th>Ветеран ID</th>
+                    <th>Тип</th>
+                    <th>Сума</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for a in records %}
+
+                    <tr>
+                        <td>{{ a.assistance_id }}</td>
+                        <td>{{ a.assistance_datetime }}</td>
+                        <td>{{ a.project_id }}</td>
+                        <td>{{ a.veteran_id }}</td>
+                        <td>{{ a.assistance_type }}</td>
+                        <td>{{ a.amount or '—' }}</td>
+                        <td>{{ a.status }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="7" class="text-center text-secondary py-4">
+                            Немає записів
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
